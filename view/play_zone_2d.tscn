@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfkqqffqph138"]
+
+[ext_resource type="Texture2D" uid="uid://dmwnfaesrn53v" path="res://assets/play_it.png" id="1_62ry3"]
+[ext_resource type="Script" uid="uid://ddm10q57orc0p" path="res://view/play_zone_2d.gd" id="2_blgyn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blgyn"]
+size = Vector2(39, 20)
+
+[node name="PlayZone" type="Sprite2D" unique_id=682777651]
+modulate = Color(0.08627451, 0.3529412, 0.29803923, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("1_62ry3")
+script = ExtResource("2_blgyn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=580960915]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1981127156]
+shape = SubResource("RectangleShape2D_blgyn")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

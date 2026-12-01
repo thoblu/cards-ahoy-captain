@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://ci7rhl1pcgxbs"]
+
+[ext_resource type="Script" uid="uid://bb3au4rtq5hlr" path="res://view/gameover.gd" id="1_bfqbd"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="1_qps12"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bfqbd"]
+font = ExtResource("1_qps12")
+font_size = 48
+font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+outline_size = 3
+outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vvstl"]
+font = ExtResource("1_qps12")
+font_size = 32
+font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+outline_size = 2
+outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4cl1g"]
+font = ExtResource("1_qps12")
+font_size = 32
+font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+outline_size = 2
+outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+
+[node name="Gameover" type="Node2D" unique_id=1068155735]
+script = ExtResource("1_bfqbd")
+
+[node name="Title" type="CenterContainer" parent="." unique_id=780631641]
+visible = false
+offset_top = 184.0
+offset_right = 1920.0
+offset_bottom = 245.0
+
+[node name="Label" type="Label" parent="Title" unique_id=515336810]
+layout_mode = 2
+text = "Gameover"
+label_settings = SubResource("LabelSettings_bfqbd")
+horizontal_alignment = 1
+
+[node name="Text" type="CenterContainer" parent="." unique_id=1104293526]
+visible = false
+offset_top = 216.0
+offset_right = 1920.0
+offset_bottom = 277.0
+
+[node name="Label" type="Label" parent="Text" unique_id=584831222]
+custom_minimum_size = Vector2(800, 0)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 2
+text = "You hang up your eyepatch after a legendary career,
+trading the high seas for a peaceful retirement.
+
+You ended your career with a ship which deserves a refurbishment,
+X crewmates who eventually became close friends
+and a treasure of X gold coins shared with your brave companions,
+your rightful share carefully buried away."
+label_settings = SubResource("LabelSettings_vvstl")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Summary" type="CenterContainer" parent="." unique_id=1964025168]
+offset_top = 280.0
+offset_right = 1920.0
+offset_bottom = 673.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Summary" unique_id=543850207]
+layout_mode = 2
+theme_override_constants/separation = 200
+
+[node name="Summary" type="Label" parent="Summary/HBoxContainer" unique_id=2048638879]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 2
+text = "You hang up your eyepatch after a legendary career,
+trading the high seas for a peaceful retirement.
+
+You ended with a ship which deserves a refurbishment,
+
+X crewmates who eventually became close friends,
+
+and a treasure of X gold coins shared with your brave companions,
+your rightful share carefully buried away."
+label_settings = SubResource("LabelSettings_vvstl")
+autowrap_mode = 3
+
+[node name="Events" type="VBoxContainer" parent="Summary/HBoxContainer" unique_id=1207243080]
+layout_mode = 2
+
+[node name="Text" type="Label" parent="Summary/HBoxContainer/Events" unique_id=490479775]
+layout_mode = 2
+text = "Tales of your X cards adventure :"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="BORING_DAY" type="Label" parent="Summary/HBoxContainer/Events" unique_id=1670258017]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X endless days spent at sea"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="PLUNDER" type="Label" parent="Summary/HBoxContainer/Events" unique_id=1004227894]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X plunders carried out"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="NEGOTIATION" type="Label" parent="Summary/HBoxContainer/Events" unique_id=1893955273]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X shrewdly struck bargains"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="TREASURE_FOUND" type="Label" parent="Summary/HBoxContainer/Events" unique_id=1915474268]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X treasures unearthed"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="GOLD_SPENT" type="Label" parent="Summary/HBoxContainer/Events" unique_id=116894011]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X gold doubloons spent"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="KRAKEN" type="Label" parent="Summary/HBoxContainer/Events" unique_id=1665187568]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X encounters with the Kraken"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="STORM" type="Label" parent="Summary/HBoxContainer/Events" unique_id=814735132]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X storms weathered"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="Summary/HBoxContainer" unique_id=2076460347]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Text" type="Label" parent="Summary/HBoxContainer/Stats" unique_id=1505133693]
+unique_name_in_owner = true
+layout_mode = 2
+text = "You ended your career with :"
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="Treasure" type="Label" parent="Summary/HBoxContainer/Stats" unique_id=849842883]
+unique_name_in_owner = true
+layout_mode = 2
+text = "A treasure of X gold coins shared with your brave companions,
+your rightful share carefully buried away."
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="Crew" type="Label" parent="Summary/HBoxContainer/Stats" unique_id=892382849]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X crewmates who eventually became close friends."
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="Ship" type="Label" parent="Summary/HBoxContainer/Stats" unique_id=458269465]
+unique_name_in_owner = true
+layout_mode = 2
+text = "A ship which deserves a refurbishment."
+label_settings = SubResource("LabelSettings_4cl1g")
+horizontal_alignment = 1
+
+[node name="ReplayContainer" type="CenterContainer" parent="." unique_id=517533292]
+offset_top = 880.0
+offset_right = 1920.0
+offset_bottom = 941.0
+
+[node name="ReplayButton" type="Button" parent="ReplayContainer" unique_id=1185641758]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_qps12")
+theme_override_font_sizes/font_size = 32
+text = "Replay"
+
+[connection signal="pressed" from="ReplayContainer/ReplayButton" to="." method="_on_replay_button_pressed"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b5abb658tgmds"]
+
+[ext_resource type="PackedScene" uid="uid://bhftdqgtc4j4o" path="res://view/card_2d.tscn" id="1_a37dj"]
+
+[node name="UpgradeContainer" type="Control" unique_id=1644594515]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Card" parent="." unique_id=1216299718 instance=ExtResource("1_a37dj")]
+position = Vector2(0, -200)

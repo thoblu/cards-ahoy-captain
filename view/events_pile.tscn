@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bte66kta4do7i"]
+
+[ext_resource type="Script" uid="uid://78grocu575gs" path="res://view/events_pile.gd" id="2_5plpo"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="2_xg13c"]
+[ext_resource type="PackedScene" uid="uid://be8e22cfrsbmw" path="res://view/cards_stack_2d.tscn" id="3_5plpo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4uei6"]
+font = ExtResource("2_xg13c")
+font_size = 32
+font_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+outline_size = 3
+outline_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+
+[node name="EventsPile" type="Node2D" unique_id=512552615]
+script = ExtResource("2_5plpo")
+
+[node name="CardsCount" type="Label" parent="." unique_id=79976877]
+unique_name_in_owner = true
+offset_left = 81.28577
+offset_top = 302.42825
+offset_right = 121.28577
+offset_bottom = 363.42825
+text = "0"
+label_settings = SubResource("LabelSettings_4uei6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardsStack" parent="." unique_id=1413596518 instance=ExtResource("3_5plpo")]
+unique_name_in_owner = true
+cards_offset = 6.0

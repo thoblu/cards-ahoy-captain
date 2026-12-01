@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dynrv8wm6tbvf"]
+
+[ext_resource type="Script" uid="uid://bjghg8kan3obg" path="res://view/card_placeholder_2d.gd" id="1_dgu8d"]
+[ext_resource type="Texture2D" uid="uid://b385ew121u7vs" path="res://assets/card_frame_border_vector.png" id="2_qmlnh"]
+[ext_resource type="Texture2D" uid="uid://hsq1wxoy5rt5" path="res://assets/card_frame_vector.png" id="3_qntwd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgu8d"]
+size = Vector2(210, 283)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qmlnh"]
+radius = 40.0
+
+[node name="CardPlaceholder" type="Control" unique_id=1968062667]
+texture_filter = 1
+custom_minimum_size = Vector2(210, 284)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_dgu8d")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1539780329]
+visible = false
+modulate = Color(0.81, 0.81, 0.81, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_qntwd")
+centered = false
+
+[node name="Border" type="Sprite2D" parent="." unique_id=384316331]
+visible = false
+modulate = Color(0.77, 0.77, 0.77, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_qmlnh")
+centered = false
+
+[node name="Area2D" type="Area2D" parent="." unique_id=637284731]
+process_mode = 4
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1328640755]
+position = Vector2(107, 143.5)
+shape = SubResource("RectangleShape2D_dgu8d")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=2019389404]
+process_mode = 4
+visible = false
+position = Vector2(107, 144)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1334223270]
+shape = SubResource("CircleShape2D_qmlnh")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]

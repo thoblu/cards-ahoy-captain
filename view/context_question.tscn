@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cpsawmkcqfj3m"]
+
+[node name="ContextQuestion" type="Node2D" unique_id=204096925]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1000727451]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Question" type="Label" parent="VBoxContainer" unique_id=853689862]
+layout_mode = 2
+text = "You've reach the maximum of upgrades.
+To buy this new upgrade, you have to remove one you have."
+
+[node name="Separator" type="Control" parent="VBoxContainer" unique_id=1380460271]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Option" type="MarginContainer" parent="VBoxContainer" unique_id=1882477278]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Option" unique_id=46405357]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="VBoxContainer/Option/HBoxContainer" unique_id=668198790]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Option A"
+
+[node name="Button" type="Button" parent="VBoxContainer/Option/HBoxContainer" unique_id=209130082]
+layout_mode = 2
+text = "Select"

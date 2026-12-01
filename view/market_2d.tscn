@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://b13l7fk3amgda"]
+
+[ext_resource type="Script" uid="uid://cj5sfa8gr8clc" path="res://view/market_2d.gd" id="1_fbcej"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="2_cqfjw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ufxkl"]
+font = ExtResource("2_cqfjw")
+font_size = 48
+font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+outline_size = 3
+outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+
+[node name="Market" type="Control" unique_id=1497425237]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("1_fbcej")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=721566894]
+visible = false
+layout_mode = 0
+offset_top = 48.0
+offset_right = 1280.0
+offset_bottom = 88.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="CenterContainer" unique_id=739562400]
+layout_mode = 2
+text = "Marketplace"
+label_settings = SubResource("LabelSettings_ufxkl")
+horizontal_alignment = 1
+
+[node name="CenterContainer3" type="CenterContainer" parent="." unique_id=9667241]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 1280.0
+offset_bottom = 181.0
+
+[node name="LeaveButton" type="Button" parent="CenterContainer3" unique_id=1803814319]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_cqfjw")
+theme_override_font_sizes/font_size = 32
+text = "Close the market"
+
+[node name="CenterContainer2" type="CenterContainer" parent="." unique_id=29258108]
+layout_mode = 0
+offset_top = 232.0
+offset_right = 1280.0
+offset_bottom = 516.0
+mouse_filter = 2
+
+[node name="ItemsPlaceholders" type="HBoxContainer" parent="CenterContainer2" unique_id=671965301]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="Items" type="Node2D" parent="." unique_id=824970378]
+unique_name_in_owner = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2092984993]
+
+[connection signal="pressed" from="CenterContainer3/LeaveButton" to="." method="_on_label_pressed"]

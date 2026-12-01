@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://1170nyq7s83n"]
+
+[ext_resource type="Script" uid="uid://c804vs6r0e48k" path="res://view/tag_2d.gd" id="1_c2fck"]
+[ext_resource type="Texture2D" uid="uid://cmi6hie7fuqww" path="res://assets/tag_left_background.png" id="1_mrv60"]
+[ext_resource type="Texture2D" uid="uid://bhk1akcnsv2jq" path="res://assets/tag_right_background.png" id="2_xw6p6"]
+[ext_resource type="FontFile" uid="uid://b1a4llpw56s1s" path="res://assets/mousetrap.ttf" id="3_c2rna"]
+[ext_resource type="Texture2D" uid="uid://nrvnqrdklbng" path="res://assets/icon_tag.png" id="5_ubrkh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xw6p6"]
+font = ExtResource("3_c2rna")
+font_size = 10
+
+[node name="Tag" type="Node2D" unique_id=660255676]
+texture_filter = 1
+script = ExtResource("1_c2fck")
+
+[node name="Background" type="ColorRect" parent="." unique_id=864533726]
+modulate = Color(1, 1, 1, 0)
+offset_left = 12.0
+offset_top = 1.0
+offset_right = 33.0
+offset_bottom = 11.0
+
+[node name="TagLeftBackground" type="Sprite2D" parent="." unique_id=547180472]
+modulate = Color(0.18039216, 0.13333334, 0.18431373, 1)
+texture = ExtResource("1_mrv60")
+centered = false
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=100056191]
+position = Vector2(6, 6)
+texture = ExtResource("5_ubrkh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1421556054]
+custom_minimum_size = Vector2(10, 12)
+custom_maximum_size = Vector2(-1, 12)
+offset_left = 12.0
+offset_right = 22.0
+offset_bottom = 12.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=750314560]
+modulate = Color(0.18039216, 0.13333334, 0.18431373, 1)
+layout_mode = 2
+texture = ExtResource("2_xw6p6")
+region_rect = Rect2(0, 0, 12, 12)
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1061864501]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer" unique_id=1011777035]
+layout_mode = 2
+text = "label"
+label_settings = SubResource("LabelSettings_xw6p6")

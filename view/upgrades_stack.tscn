@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cf5v2jsq0cu8p"]
+
+[ext_resource type="Script" uid="uid://sspal5j7yug5" path="res://view/upgrades_stack.gd" id="1_eqemb"]
+[ext_resource type="PackedScene" uid="uid://be8e22cfrsbmw" path="res://view/cards_stack_2d.tscn" id="2_gw510"]
+
+[node name="UpgradesStack" type="Node2D" unique_id=1449844609]
+script = ExtResource("1_eqemb")
+
+[node name="CardsStack" parent="." unique_id=402252749 instance=ExtResource("2_gw510")]
+unique_name_in_owner = true
+cards_offset = 60.0
+direction = 1
+depth_direction = 0

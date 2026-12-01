@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://pxi1keitetj2"]
+
+[ext_resource type="Texture2D" uid="uid://blij3hxttrrlo" path="res://assets/booster.png" id="1_80vlb"]
+[ext_resource type="Script" uid="uid://3icxsoemhmxw" path="res://view/booster_pack_2d.gd" id="1_dqk7n"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="2_sjavf"]
+[ext_resource type="Texture2D" uid="uid://x7ls8s7ytq1r" path="res://assets/icons/coin.png" id="4_lesjm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lesjm"]
+font = ExtResource("2_sjavf")
+font_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+outline_size = 1
+outline_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dqk7n"]
+line_spacing = -3.0
+font = ExtResource("2_sjavf")
+font_size = 26
+font_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+outline_size = 1
+outline_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lesjm"]
+size = Vector2(209, 282)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lsido"]
+font = ExtResource("2_sjavf")
+font_size = 20
+font_color = Color(0.42745098, 0.42745098, 0.42745098, 1)
+outline_size = 2
+outline_color = Color(0.42745098, 0.42745098, 0.42745098, 1)
+
+[node name="BoosterPack2D" type="Node2D" unique_id=1092893650]
+script = ExtResource("1_dqk7n")
+
+[node name="Back" type="Node2D" parent="." unique_id=642660916]
+position = Vector2(106, 140)
+
+[node name="Content" type="Node2D" parent="Back" unique_id=2010974349]
+
+[node name="Booster" type="Sprite2D" parent="Back/Content" unique_id=381002126]
+modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_80vlb")
+
+[node name="Front" type="Node2D" parent="." unique_id=121257332]
+position = Vector2(106, 140)
+scale = Vector2(1e-05, 1)
+
+[node name="Content" type="Node2D" parent="Front" unique_id=2052030352]
+
+[node name="Booster" type="Sprite2D" parent="Front/Content" unique_id=1926453199]
+modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_80vlb")
+
+[node name="CenterContainer" type="CenterContainer" parent="Front/Content" unique_id=923942502]
+offset_left = -106.0
+offset_top = -137.0
+offset_right = 106.0
+offset_bottom = -96.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Front/Content/CenterContainer" unique_id=1281940605]
+layout_mode = 2
+text = "Adventure Booster Pack™"
+label_settings = SubResource("LabelSettings_lesjm")
+horizontal_alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="Front/Content" unique_id=153490217]
+offset_left = -106.0
+offset_top = -92.0
+offset_right = 106.0
+offset_bottom = -27.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Front/Content/CenterContainer2" unique_id=485682441]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "The Treasure of Skull Island"
+label_settings = SubResource("LabelSettings_dqk7n")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="RichTextLabel" parent="Front/Content" unique_id=777032204]
+unique_name_in_owner = true
+offset_left = -71.0
+offset_top = -15.0
+offset_right = 139.0
+offset_bottom = 106.0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+theme_override_colors/font_outline_color = Color(0.85490197, 0.85490197, 0.85490197, 1)
+theme_override_constants/line_separation = -1
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("2_sjavf")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Included :
+  - [color=a1d5e6][outline_color=a1d5e6]2 boring cards[/outline_color][/color]
+  - [color=e6cca1][outline_color=e6cca1]1 treasure island card[/outline_color][/color]
+  - [color=d99f82][outline_color=d99f82]1 dangerous kraken card[/outline_color][/color]
+  - 1 random card
+  - 1 random card"
+fit_content = true
+
+[node name="Area2D" type="Area2D" parent="Front/Content" unique_id=1758189511]
+position = Vector2(-107.00003, -143.00002)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Front/Content/Area2D" unique_id=1490400131]
+position = Vector2(106.49999, 143)
+shape = SubResource("RectangleShape2D_lesjm")
+
+[node name="PriceContainer" type="CenterContainer" parent="." unique_id=1186492877]
+unique_name_in_owner = true
+offset_top = 334.0
+offset_right = 210.0
+offset_bottom = 360.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PriceContainer" unique_id=1785523975]
+layout_mode = 2
+
+[node name="PriceLabel" type="Label" parent="PriceContainer/HBoxContainer" unique_id=272881522]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_lsido")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="PriceContainer/HBoxContainer" unique_id=2016718732]
+custom_minimum_size = Vector2(21.7, 21.7)
+layout_mode = 2
+
+[node name="Icon" type="Sprite2D" parent="PriceContainer/HBoxContainer/Control" unique_id=34543821]
+position = Vector2(0, 2)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_lesjm")
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=590917741]
+
+[connection signal="input_event" from="Front/Content/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Front/Content/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Front/Content/Area2D" to="." method="_on_area_2d_mouse_exited"]

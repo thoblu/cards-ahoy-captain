@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://bhftdqgtc4j4o"]
+
+[ext_resource type="Script" uid="uid://cemk3nbgpy8e6" path="res://view/card_2d.gd" id="1_b4rk6"]
+[ext_resource type="Texture2D" uid="uid://dsipo1ovqsa3u" path="res://assets/tower.png" id="3_q5obu"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="6_b7etw"]
+[ext_resource type="PackedScene" uid="uid://1170nyq7s83n" path="res://view/tag_2d.tscn" id="9_ut1v0"]
+[ext_resource type="Texture2D" uid="uid://phiui173rpr4" path="res://assets/icon_lock.png" id="10_vno60"]
+[ext_resource type="Script" uid="uid://cfhscckq30al4" path="res://addons/shaker/src/Vector2/shaker_component2D.gd" id="12_g2r1m"]
+[ext_resource type="Script" uid="uid://cc6wmebyqdgr7" path="res://addons/shaker/data/Vector2/BaseShakerType2D.gd" id="13_byu4q"]
+[ext_resource type="Script" uid="uid://hq1cii0c24xv" path="res://addons/shaker/data/Vector2/ShakerTypeNoiseShake2D.gd" id="14_7hgkq"]
+[ext_resource type="Script" uid="uid://bxooeanejo4o1" path="res://addons/shaker/data/Single/BaseShakerType1D.gd" id="14_vjcpo"]
+[ext_resource type="Texture2D" uid="uid://bgoafyceyojro" path="res://assets/cards_illustrations/calm_sea.png" id="15_4fgpm"]
+[ext_resource type="Script" uid="uid://dvh4v2r01cceu" path="res://addons/shaker/data/Vector2/ShakerPreset2D.gd" id="15_7hgkq"]
+[ext_resource type="Texture2D" uid="uid://hsq1wxoy5rt5" path="res://assets/card_frame_vector.png" id="17_7hgkq"]
+[ext_resource type="Texture2D" uid="uid://b385ew121u7vs" path="res://assets/card_frame_border_vector.png" id="18_wtcmm"]
+[ext_resource type="Texture2D" uid="uid://cvqa6wvl27x0v" path="res://assets/card_frame_shadow_vector.png" id="18_x7u50"]
+[ext_resource type="Texture2D" uid="uid://bjl04jp260k08" path="res://assets/card_banner_vector.png" id="19_c1jjy"]
+[ext_resource type="Texture2D" uid="uid://x7ls8s7ytq1r" path="res://assets/icons/coin.png" id="19_hyqbq"]
+[ext_resource type="AudioStream" uid="uid://djiqw8typgvci" path="res://assets/card_flip.mp3" id="20_b7etw"]
+[ext_resource type="Texture2D" uid="uid://b82d2ql3d0ksi" path="res://assets/card_banner_border_vector.png" id="20_hyqbq"]
+[ext_resource type="Texture2D" uid="uid://bisu24jj5nbag" path="res://assets/card_banner_shadow_vector.png" id="20_qejmc"]
+[ext_resource type="Texture2D" uid="uid://clq117l73com2" path="res://assets/card_frame_lines_vector.png" id="27_n05st"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vno60"]
+size = Vector2(209, 282)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtxvr"]
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a62g1"]
+bg_color = Color(0.9098039, 0.23137255, 0.23137255, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ufxkl"]
+font = ExtResource("6_b7etw")
+font_size = 24
+font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+outline_size = 1
+outline_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hyqbq"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wtcmm"]
+noise = SubResource("FastNoiseLite_hyqbq")
+
+[sub_resource type="Resource" id="Resource_c1jjy"]
+script = ExtResource("14_7hgkq")
+noise_texture = SubResource("NoiseTexture2D_wtcmm")
+amplitude = Vector2(48, 48)
+offset = Vector2(3, -7)
+metadata/_custom_type_script = "uid://hq1cii0c24xv"
+
+[sub_resource type="Resource" id="Resource_g2r1m"]
+script = ExtResource("15_7hgkq")
+PositionShake = Array[ExtResource("13_byu4q")]([SubResource("Resource_c1jjy")])
+metadata/_custom_type_script = "uid://dvh4v2r01cceu"
+
+[sub_resource type="LabelSettings" id="LabelSettings_c1jjy"]
+font = ExtResource("6_b7etw")
+font_size = 20
+font_color = Color(0.42745098, 0.42745098, 0.42745098, 1)
+outline_size = 2
+outline_color = Color(0.42745098, 0.42745098, 0.42745098, 1)
+
+[node name="Card" type="Node2D" unique_id=1216299718]
+z_index = 10
+position = Vector2(4.764879e-06, 1.9078143e-06)
+script = ExtResource("1_b4rk6")
+
+[node name="Back" type="Node2D" parent="." unique_id=1706586528]
+position = Vector2(106.75, 143.15)
+
+[node name="Content" type="Node2D" parent="Back" unique_id=1306249914]
+
+[node name="CardFrameShadowVector" type="Sprite2D" parent="Back/Content" unique_id=466823620]
+modulate = Color(0, 0, 0, 0.15686275)
+position = Vector2(-107.00003, -143.00002)
+scale = Vector2(0.7, 0.6999999)
+texture = ExtResource("18_x7u50")
+centered = false
+
+[node name="CardFrameVector" type="Sprite2D" parent="Back/Content" unique_id=1340128869]
+modulate = Color(0.6392157, 0.6392157, 0.6392157, 1)
+position = Vector2(-107.00003, -143.00002)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("17_7hgkq")
+centered = false
+
+[node name="CardFrameLinesVector" type="Sprite2D" parent="Back/Content" unique_id=1255514378]
+modulate = Color(0.53333336, 0.53333336, 0.53333336, 1)
+position = Vector2(-107.00003, -143.00002)
+scale = Vector2(0.7, 0.6999999)
+texture = ExtResource("27_n05st")
+centered = false
+
+[node name="CardFrameBorderVector" type="Sprite2D" parent="Back/Content" unique_id=475854290]
+modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+position = Vector2(-107.00003, -143.00002)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("18_wtcmm")
+centered = false
+
+[node name="Front" type="Node2D" parent="." unique_id=371763943]
+visible = false
+position = Vector2(106.75, 143.15)
+scale = Vector2(1e-05, 1)
+
+[node name="Content" type="Node2D" parent="Front" unique_id=471372621]
+
+[node name="Area2D" type="Area2D" parent="Front/Content" unique_id=1749393377]
+position = Vector2(-107.00003, -143.00002)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Front/Content/Area2D" unique_id=1095701025]
+position = Vector2(106.49999, 143)
+shape = SubResource("RectangleShape2D_vno60")
+
+[node name="CardFrameShadowVector" type="Sprite2D" parent="Front/Content" unique_id=1321033101]
+modulate = Color(0, 0, 0, 0.15686275)
+position = Vector2(-107.00003, -143.00002)
+scale = Vector2(0.7, 0.6999999)
+texture = ExtResource("18_x7u50")
+centered = false
+
+[node name="CardFrameVector" type="Sprite2D" parent="Front/Content" unique_id=150543975]
+modulate = Color(0.9019608, 0.8, 0.6313726, 1)
+position = Vector2(-106.99997, -143)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("17_7hgkq")
+centered = false
+
+[node name="CardFrameLinesVector" type="Sprite2D" parent="Front/Content" unique_id=1092558622]
+modulate = Color(0.7019608, 0.5764706, 0.45490196, 1)
+position = Vector2(-107.00003, -143.00002)
+scale = Vector2(0.7, 0.6999999)
+texture = ExtResource("27_n05st")
+centered = false
+
+[node name="CardFrameBorderVector" type="Sprite2D" parent="Front/Content" unique_id=1908490003]
+modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+position = Vector2(-106.99997, -143)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("18_wtcmm")
+centered = false
+
+[node name="ProgressBar" type="ProgressBar" parent="Front/Content" unique_id=222179694]
+visible = false
+offset_left = -88.0
+offset_top = -160.15
+offset_right = -0.375
+offset_bottom = -156.15
+scale = Vector2(2, 2)
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_wtxvr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_a62g1")
+max_value = 5.0
+value = 2.0
+show_percentage = false
+
+[node name="StandardContent" type="Node2D" parent="Front/Content" unique_id=1223332504]
+
+[node name="CenterContainer" type="CenterContainer" parent="Front/Content/StandardContent" unique_id=1128910358]
+offset_left = -88.0
+offset_top = -68.0
+offset_right = 84.25
+offset_bottom = 23.850006
+mouse_filter = 2
+mouse_default_cursor_shape = 5
+
+[node name="Control" type="Control" parent="Front/Content/StandardContent/CenterContainer" unique_id=593150596]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Image" type="Sprite2D" parent="Front/Content/StandardContent/CenterContainer/Control" unique_id=1727277672]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("15_4fgpm")
+
+[node name="CardBannerShadowVector" type="Sprite2D" parent="Front/Content" unique_id=836256471]
+modulate = Color(0.7019608, 0.5764706, 0.45490196, 1)
+position = Vector2(-106.99997, -143)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("20_qejmc")
+centered = false
+
+[node name="CardBannerVector" type="Sprite2D" parent="Front/Content" unique_id=1582638837]
+modulate = Color(0.9607843, 0.9607843, 0.9607843, 1)
+position = Vector2(-106.99997, -143)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("19_c1jjy")
+centered = false
+
+[node name="CardBannerBorderVector" type="Sprite2D" parent="Front/Content" unique_id=414744998]
+modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+position = Vector2(-106.99997, -143)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("20_hyqbq")
+centered = false
+
+[node name="Title" type="Label" parent="Front/Content" unique_id=1144630663]
+offset_left = -85.75001
+offset_top = -128.0
+offset_right = 82.24999
+offset_bottom = -97.0
+text = "Archer"
+label_settings = SubResource("LabelSettings_ufxkl")
+horizontal_alignment = 1
+
+[node name="FullSizeContent" type="Node2D" parent="Front/Content" unique_id=1313461673]
+visible = false
+position = Vector2(-48, -72)
+
+[node name="Image" type="Sprite2D" parent="Front/Content/FullSizeContent" unique_id=1716069030]
+position = Vector2(36, 50)
+texture = ExtResource("3_q5obu")
+centered = false
+
+[node name="LockTag" parent="Front/Content" unique_id=660255676 instance=ExtResource("9_ut1v0")]
+visible = false
+position = Vector2(18, -3)
+icon = ExtResource("10_vno60")
+color = Color(0.24313726, 0.20784314, 0.27450982, 1)
+label = "<3"
+
+[node name="Outcomes" type="VBoxContainer" parent="Front/Content" unique_id=1118105196]
+offset_left = -96.0
+offset_top = -136.15
+offset_right = 94.25
+offset_bottom = 131.0
+mouse_filter = 2
+alignment = 2
+
+[node name="ShakerComponent2D" type="Node2D" parent="." unique_id=2023470795]
+script = ExtResource("12_g2r1m")
+duration = 0.4
+fade_in = 1e-05
+fade_out = 1.9318736
+shakerPreset = SubResource("Resource_g2r1m")
+metadata/_custom_type_script = "uid://cfhscckq30al4"
+
+[node name="PriceContainer" type="CenterContainer" parent="." unique_id=218837947]
+unique_name_in_owner = true
+visible = false
+offset_top = 334.0
+offset_right = 210.0
+offset_bottom = 360.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PriceContainer" unique_id=187114721]
+layout_mode = 2
+
+[node name="PriceLabel" type="Label" parent="PriceContainer/HBoxContainer" unique_id=1821648985]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_c1jjy")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="PriceContainer/HBoxContainer" unique_id=1049328680]
+custom_minimum_size = Vector2(21.7, 21.7)
+layout_mode = 2
+
+[node name="Icon" type="Sprite2D" parent="PriceContainer/HBoxContainer/Control" unique_id=2022097327]
+position = Vector2(0, 2)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("19_hyqbq")
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2121574712]
+stream = ExtResource("20_b7etw")
+
+[connection signal="input_event" from="Front/Content/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Front/Content/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Front/Content/Area2D" to="." method="_on_area_2d_mouse_exited"]

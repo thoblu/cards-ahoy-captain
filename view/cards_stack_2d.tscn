@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://be8e22cfrsbmw"]
+
+[ext_resource type="Script" uid="uid://dfcoelgvhdwj7" path="res://view/cards_stack_2d.gd" id="1_d0g0i"]
+
+[node name="CardsStack" type="Node2D" unique_id=402252749]
+script = ExtResource("1_d0g0i")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1011961885]

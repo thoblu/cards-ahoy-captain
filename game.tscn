@@ -1,0 +1,363 @@
+[gd_scene format=3 uid="uid://cja4xh15ty74t"]
+
+[ext_resource type="Script" uid="uid://dyqysv7odi2ys" path="res://game.gd" id="1_ryrav"]
+[ext_resource type="PackedScene" uid="uid://5q4jhltmgwxb" path="res://view/counter.tscn" id="2_eow3j"]
+[ext_resource type="AudioStream" uid="uid://cp27mygl2b4r5" path="res://assets/ambiance.mp3" id="4_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://bdcchxruki8hh" path="res://assets/icons/chicken.png" id="4_vef74"]
+[ext_resource type="PackedScene" uid="uid://dynrv8wm6tbvf" path="res://view/card_placeholder_2d.tscn" id="5_7jktm"]
+[ext_resource type="AudioStream" uid="uid://ibkuykrrpykp" path="res://assets/freesound_community-ship-bell-single-ring-81833.mp3" id="5_80cx4"]
+[ext_resource type="Texture2D" uid="uid://x7ls8s7ytq1r" path="res://assets/icons/coin.png" id="5_hve3p"]
+[ext_resource type="Texture2D" uid="uid://urfguxwpopac" path="res://assets/icons/ship.png" id="5_lc2xo"]
+[ext_resource type="AudioStream" uid="uid://v0iguj3hfays" path="res://assets/hit.mp3" id="6_e8heu"]
+[ext_resource type="Texture2D" uid="uid://bbxsa2npspgpe" path="res://assets/icons/hat.png" id="9_e8heu"]
+[ext_resource type="PackedScene" uid="uid://cf5v2jsq0cu8p" path="res://view/upgrades_stack.tscn" id="10_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://cgg3hinlchif6" path="res://assets/shift_button_vector.png" id="10_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://prb7dn13gv35" path="res://assets/shift_button_vector_pressed.png" id="11_iotsf"]
+[ext_resource type="PackedScene" uid="uid://bte66kta4do7i" path="res://view/events_pile.tscn" id="11_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://b13l7fk3amgda" path="res://view/market_2d.tscn" id="12_iotsf"]
+[ext_resource type="PackedScene" uid="uid://ci7rhl1pcgxbs" path="res://view/gameover.tscn" id="13_lc2xo"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="14_215e1"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_mfdv2"]
+action = &"shift"
+
+[sub_resource type="Shortcut" id="Shortcut_mfdv2"]
+events = [SubResource("InputEventAction_mfdv2")]
+
+[sub_resource type="LabelSettings" id="LabelSettings_215e1"]
+font = ExtResource("14_215e1")
+font_size = 24
+font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+outline_size = 1
+outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+
+[node name="DeckStory" type="Node2D" unique_id=64990848]
+script = ExtResource("1_ryrav")
+
+[node name="ShiftButton" type="TextureButton" parent="." unique_id=826636035]
+process_mode = 4
+visible = false
+offset_left = 902.99994
+offset_top = 662.0
+offset_right = 1060.0
+offset_bottom = 819.0
+scale = Vector2(0.7, 0.7)
+mouse_default_cursor_shape = 2
+shortcut = SubResource("Shortcut_mfdv2")
+texture_normal = ExtResource("10_mfdv2")
+texture_pressed = ExtResource("11_iotsf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=532844255]
+stream = ExtResource("4_7sc4i")
+parameters/looping = true
+
+[node name="StatIncrementedSound" type="AudioStreamPlayer" parent="." unique_id=1713497446]
+stream = ExtResource("5_80cx4")
+volume_db = -6.0
+
+[node name="StatDecrementedSound" type="AudioStreamPlayer" parent="." unique_id=1331678610]
+stream = ExtResource("6_e8heu")
+volume_db = 3.0
+
+[node name="Background" type="AudioStreamPlayer" parent="." unique_id=73586120]
+stream = ExtResource("4_7sc4i")
+parameters/looping = true
+
+[node name="Events" type="CenterContainer" parent="." unique_id=2039400826]
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Events" unique_id=1585375995]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="PlayerSlot" type="Control" parent="Events/HBoxContainer" unique_id=1799522698]
+custom_minimum_size = Vector2(210, 284)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Events/HBoxContainer/PlayerSlot" unique_id=1678359674]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -105.0
+offset_top = -344.0
+offset_right = 105.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer" unique_id=309570860]
+layout_mode = 2
+
+[node name="Counters" type="HBoxContainer" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer/CenterContainer" unique_id=1203882432]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Ship" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer/CenterContainer/Counters" unique_id=923271203 instance=ExtResource("2_eow3j")]
+layout_mode = 2
+icon = ExtResource("5_lc2xo")
+stat = 0
+alert_ceil = 2
+
+[node name="Crew" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer/CenterContainer/Counters" unique_id=1713304997 instance=ExtResource("2_eow3j")]
+layout_mode = 2
+icon = ExtResource("9_e8heu")
+stat = 1
+alert_ceil = 2
+
+[node name="Food" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer/CenterContainer/Counters" unique_id=1568894904 instance=ExtResource("2_eow3j")]
+layout_mode = 2
+icon = ExtResource("4_vef74")
+stat = 3
+alert_ceil = 2
+
+[node name="Gold" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer/CenterContainer/Counters" unique_id=1225197724 instance=ExtResource("2_eow3j")]
+layout_mode = 2
+icon = ExtResource("5_hve3p")
+stat = 2
+alert_ceil = 1
+
+[node name="PlayerShipPlaceholder" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer" unique_id=100344505 instance=ExtResource("5_7jktm")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="UpgradesStack" parent="Events/HBoxContainer/PlayerSlot" unique_id=1449844609 instance=ExtResource("10_lc2xo")]
+position = Vector2(0, 60)
+
+[node name="WaitingUpgradePlaceholder" parent="Events/HBoxContainer/PlayerSlot/UpgradesStack" unique_id=1968062667 instance=ExtResource("5_7jktm")]
+unique_name_in_owner = true
+offset_left = 227.0
+offset_top = 240.0
+offset_right = 437.0
+offset_bottom = 524.0
+
+[node name="ReplaceText" type="Label" parent="Events/HBoxContainer/PlayerSlot/UpgradesStack" unique_id=141912117]
+unique_name_in_owner = true
+visible = false
+offset_left = 458.0
+offset_top = 308.0
+offset_right = 943.0
+offset_bottom = 437.0
+text = "You've reached the maximum of items you can carry.
+Choose an item to replace.
+Or cancel to return to the market."
+label_settings = SubResource("LabelSettings_215e1")
+
+[node name="River" type="HBoxContainer" parent="Events/HBoxContainer" unique_id=2098341392]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="EventsPileSlot" type="Control" parent="Events/HBoxContainer" unique_id=714827987]
+custom_minimum_size = Vector2(210, 284)
+layout_mode = 2
+
+[node name="EventsPile" parent="Events/HBoxContainer/EventsPileSlot" unique_id=1608587316 instance=ExtResource("11_lc2xo")]
+unique_name_in_owner = true
+
+[node name="Cards2D" type="Node2D" parent="Events" unique_id=1728034018]
+unique_name_in_owner = true
+
+[node name="CancelContainer" type="Node2D" parent="Events" unique_id=1416029714]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 944)
+
+[node name="CenterContainer" type="CenterContainer" parent="Events/CancelContainer" unique_id=1117830549]
+offset_right = 1920.0
+offset_bottom = 49.0
+
+[node name="CancelButton" type="Button" parent="Events/CancelContainer/CenterContainer" unique_id=1338936468]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("14_215e1")
+theme_override_font_sizes/font_size = 32
+text = "Cancel"
+
+[node name="Help" type="Node2D" parent="Events" unique_id=1601562104]
+
+[node name="Welcome" type="Node2D" parent="Events/Help" unique_id=29770175]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Text" type="RichTextLabel" parent="Events/Help/Welcome" unique_id=1641769074]
+offset_left = 740.0
+offset_top = 213.0
+offset_right = 1108.0
+offset_bottom = 293.0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_constants/line_separation = -1
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("14_215e1")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Ahoy, young captain!
+Your journey into piracy begins here.
+"
+fit_content = true
+
+[node name="HelperWelcomeButton" type="Button" parent="Events/Help/Welcome" unique_id=419543849]
+offset_left = 1120.0
+offset_top = 224.0
+offset_right = 1180.0
+offset_bottom = 273.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("14_215e1")
+theme_override_font_sizes/font_size = 32
+text = "Say hi"
+
+[node name="PlayerShip" type="Node2D" parent="Events/Help" unique_id=107338330]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Text" type="RichTextLabel" parent="Events/Help/PlayerShip" unique_id=1478588551]
+offset_left = 324.0
+offset_top = 702.0
+offset_right = 519.0
+offset_bottom = 841.0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_constants/line_separation = -1
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("14_215e1")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "This is your ship,
+along with your stats :
+- {SHIP} your ship's condition
+- {CREW} your crew size
+- {FOOD} your food supplies
+- {GOLD} your treasure"
+fit_content = true
+
+[node name="HelperPlayerShipButton" type="Button" parent="Events/Help/PlayerShip" unique_id=241557589]
+offset_left = 352.0
+offset_top = 888.0
+offset_right = 413.0
+offset_bottom = 937.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("14_215e1")
+theme_override_font_sizes/font_size = 32
+text = "Got it"
+
+[node name="Events" type="Node2D" parent="Events/Help" unique_id=433491274]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Text" type="RichTextLabel" parent="Events/Help/Events" unique_id=110850479]
+offset_left = 525.0
+offset_top = 705.0
+offset_right = 912.0
+offset_bottom = 844.0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_constants/line_separation = -1
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("14_215e1")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "In the distance are 4 cards representing the upcoming events you will face.
+Event cards have at least one outcome.
+Click an outcome on the next event to continue your adventure."
+fit_content = true
+
+[node name="HelperEventsButton" type="Button" parent="Events/Help/Events" unique_id=400741559]
+offset_left = 656.0
+offset_top = 848.0
+offset_right = 717.0
+offset_bottom = 897.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("14_215e1")
+theme_override_font_sizes/font_size = 32
+text = "Got it"
+
+[node name="Gameover" type="Node2D" parent="Events/Help" unique_id=202432226]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Text" type="RichTextLabel" parent="Events/Help/Gameover" unique_id=659295447]
+offset_left = 1114.0
+offset_top = 793.0
+offset_right = 1400.0
+offset_bottom = 932.0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_constants/line_separation = -1
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("14_215e1")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "The game ends when one of these conditions occurs :
+- The last event has been played
+- {SHIP} reaches 0
+- {CREW} reaches 0"
+fit_content = true
+
+[node name="HelperGameoverButton" type="Button" parent="Events/Help/Gameover" unique_id=1049416923]
+offset_left = 1296.0
+offset_top = 912.0
+offset_right = 1357.0
+offset_bottom = 961.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("14_215e1")
+theme_override_font_sizes/font_size = 32
+text = "Got it"
+
+[node name="SkipHelperButton" type="Button" parent="Events/Help" unique_id=1566949985]
+visible = false
+offset_left = 1672.0
+offset_top = 920.0
+offset_right = 1760.0
+offset_bottom = 969.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("14_215e1")
+theme_override_font_sizes/font_size = 32
+text = "Skip help"
+
+[node name="Market" type="CenterContainer" parent="." unique_id=647278157]
+custom_minimum_size = Vector2(1920, 1080)
+offset_top = 1080.0
+offset_right = 1920.0
+offset_bottom = 2160.0
+mouse_filter = 2
+
+[node name="Market" parent="Market" unique_id=607885518 instance=ExtResource("12_iotsf")]
+unique_name_in_owner = true
+z_index = 200
+layout_mode = 2
+
+[node name="Gameover" parent="." unique_id=1068155735 instance=ExtResource("13_lc2xo")]
+position = Vector2(0, -1080)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1238515977]
+unique_name_in_owner = true
+anchor_mode = 0
+
+[node name="Timer" type="Timer" parent="." unique_id=1195991305]
+wait_time = 840.0
+autostart = true
+
+[connection signal="pressed" from="ShiftButton" to="." method="_on_shift_button_pressed"]
+[connection signal="pressed" from="Events/CancelContainer/CenterContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="Events/Help/Welcome/HelperWelcomeButton" to="." method="_on_helper_welcome_button_pressed"]
+[connection signal="pressed" from="Events/Help/PlayerShip/HelperPlayerShipButton" to="." method="_on_helper_player_ship_button_pressed"]
+[connection signal="pressed" from="Events/Help/Events/HelperEventsButton" to="." method="_on_helper_events_button_pressed"]
+[connection signal="pressed" from="Events/Help/Gameover/HelperGameoverButton" to="." method="_on_helper_gameover_button_pressed"]
+[connection signal="pressed" from="Events/Help/SkipHelperButton" to="." method="_on_skip_helper_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c8epj676wlr45"]
+
+[ext_resource type="Script" uid="uid://bxiy5pcd2cb4i" path="res://view/outcome_2d.gd" id="1_idlpq"]
+[ext_resource type="Texture2D" uid="uid://cuo5l48nml36e" path="res://assets/card_note_shadow_vector.png" id="1_n3jj3"]
+[ext_resource type="Texture2D" uid="uid://sk2bwfecwjnn" path="res://assets/card_note_vector.png" id="2_buup8"]
+[ext_resource type="Texture2D" uid="uid://cyvwamcxawjqn" path="res://assets/card_note_border_vector.png" id="3_5d5cc"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="4_tee3l"]
+
+[node name="Outcome2D" type="MarginContainer" unique_id=766490557]
+offset_right = 192.0
+offset_bottom = 35.0
+script = ExtResource("1_idlpq")
+
+[node name="Shadow" type="TextureRect" parent="." unique_id=406000069]
+modulate = Color(0.6392157, 0.6392157, 0.6392157, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_n3jj3")
+expand_mode = 1
+
+[node name="Background" type="TextureRect" parent="." unique_id=1011603022]
+modulate = Color(0.9607843, 0.9607843, 0.9607843, 1)
+layout_mode = 2
+texture = ExtResource("2_buup8")
+expand_mode = 1
+
+[node name="Border" type="TextureRect" parent="." unique_id=1736123466]
+modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_5d5cc")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1575942177]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 11
+
+[node name="Description" type="RichTextLabel" parent="MarginContainer" unique_id=1036072639]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_constants/line_separation = -1
+theme_override_constants/outline_size = 1
+theme_override_fonts/normal_font = ExtResource("4_tee3l")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "A"
+fit_content = true
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

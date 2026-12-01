@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://5q4jhltmgwxb"]
+
+[ext_resource type="Script" uid="uid://yy6jpnp8iqt5" path="res://view/counter.gd" id="1_tetax"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="2_t4ava"]
+[ext_resource type="Script" uid="uid://cfhscckq30al4" path="res://addons/shaker/src/Vector2/shaker_component2D.gd" id="4_x2qv4"]
+[ext_resource type="Script" uid="uid://cc6wmebyqdgr7" path="res://addons/shaker/data/Vector2/BaseShakerType2D.gd" id="5_50krc"]
+[ext_resource type="Texture2D" uid="uid://urfguxwpopac" path="res://assets/icons/ship.png" id="7_50krc"]
+[ext_resource type="Script" uid="uid://bxooeanejo4o1" path="res://addons/shaker/data/Single/BaseShakerType1D.gd" id="7_tyboe"]
+[ext_resource type="Script" uid="uid://b0o0br66otipq" path="res://addons/shaker/data/Single/ShakerTypeSineWave1D.gd" id="7_x2qv4"]
+[ext_resource type="Script" uid="uid://dvh4v2r01cceu" path="res://addons/shaker/data/Vector2/ShakerPreset2D.gd" id="8_8dx1j"]
+
+[sub_resource type="Resource" id="Resource_3fty0"]
+script = ExtResource("7_x2qv4")
+frequency = 8.0
+amplitude = 0.4
+fade_out = 0.89524424
+metadata/_custom_type_script = "uid://b0o0br66otipq"
+
+[sub_resource type="Resource" id="Resource_h2qb0"]
+script = ExtResource("8_8dx1j")
+RotationShake = Array[ExtResource("7_tyboe")]([SubResource("Resource_3fty0")])
+metadata/_custom_type_script = "uid://dvh4v2r01cceu"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ufxkl"]
+font = ExtResource("2_t4ava")
+font_size = 20
+outline_size = 2
+
+[node name="Counter" type="Control" unique_id=1713304997]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 32.0
+offset_bottom = 42.0
+pivot_offset = Vector2(16, 28)
+script = ExtResource("1_tetax")
+alert_ceil = null
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1616951579]
+position = Vector2(16, 28)
+
+[node name="ShakerComponent2D" type="Node2D" parent="Node2D" unique_id=870602673]
+script = ExtResource("4_x2qv4")
+duration = 0.4
+fade_in = 1e-05
+shakerPreset = SubResource("Resource_h2qb0")
+metadata/_custom_type_script = "uid://cfhscckq30al4"
+
+[node name="Node2D" type="Node2D" parent="Node2D" unique_id=1539719403]
+position = Vector2(-16, -28)
+
+[node name="Icon" type="Sprite2D" parent="Node2D/Node2D" unique_id=263068029]
+position = Vector2(15.999998, 38)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_50krc")
+
+[node name="Label" type="Label" parent="Node2D/Node2D" unique_id=1147791764]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 12.5
+offset_right = 19.5
+offset_bottom = 26.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_ufxkl")
+horizontal_alignment = 1
+
+[node name="Delta" type="Node2D" parent="." unique_id=1374221239]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(8, -24)
+
+[node name="Label" type="Label" parent="Delta" unique_id=378412]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 5.0
+offset_right = 12.0
+offset_bottom = 26.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_ufxkl")
+horizontal_alignment = 1

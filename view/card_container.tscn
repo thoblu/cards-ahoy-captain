@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b5abb658tgmds"]
+
+[node name="CardContainer" type="Control" unique_id=1644594515]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 3
+anchors_preset = 0

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bgaom3poxxcjk"]
+
+[ext_resource type="Texture2D" uid="uid://d4frdxgtkufg3" path="res://assets/coin.png" id="1_f742y"]
+[ext_resource type="FontFile" uid="uid://vw3ciiuf6838" path="res://assets/AmaticSC-Bold.ttf" id="2_vqosa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vlr3u"]
+font = ExtResource("2_vqosa")
+font_size = 48
+font_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+outline_size = 4
+outline_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+
+[node name="Gold" type="Node2D" unique_id=246471310]
+visible = false
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=639619753]
+position = Vector2(-47, 9)
+scale = Vector2(2, 2)
+texture = ExtResource("1_f742y")
+centered = false
+
+[node name="Amount" type="Label" parent="." unique_id=936355429]
+offset_left = -4.9999995
+offset_top = 5.999999
+offset_right = 35.0
+offset_bottom = 67.0
+scale = Vector2(0.7, 0.7)
+text = "0"
+label_settings = SubResource("LabelSettings_vlr3u")
