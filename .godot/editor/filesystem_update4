@@ -1,0 +1,5 @@
+res://game.tscn
+res://game.gd
+res://view/card_2d.tscn
+res://view/counter.tscn
+res://utils/color_palette.gd

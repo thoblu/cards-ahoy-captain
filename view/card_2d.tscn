@@ -68,9 +68,9 @@ metadata/_custom_type_script = "uid://dvh4v2r01cceu"
 [sub_resource type="LabelSettings" id="LabelSettings_c1jjy"]
 font = ExtResource("6_b7etw")
 font_size = 20
-font_color = Color(0.42745098, 0.42745098, 0.42745098, 1)
+font_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
 outline_size = 2
-outline_color = Color(0.42745098, 0.42745098, 0.42745098, 1)
+outline_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
 
 [node name="Card" type="Node2D" unique_id=1216299718]
 z_index = 10
@@ -104,7 +104,7 @@ texture = ExtResource("27_n05st")
 centered = false
 
 [node name="CardFrameBorderVector" type="Sprite2D" parent="Back/Content" unique_id=475854290]
-modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+modulate = Color(0.31764707, 0.31764707, 0.31764707, 1)
 position = Vector2(-107.00003, -143.00002)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("18_wtcmm")
@@ -146,7 +146,7 @@ texture = ExtResource("27_n05st")
 centered = false
 
 [node name="CardFrameBorderVector" type="Sprite2D" parent="Front/Content" unique_id=1908490003]
-modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+modulate = Color(0.31764707, 0.31764707, 0.31764707, 1)
 position = Vector2(-106.99997, -143)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("18_wtcmm")
@@ -199,7 +199,7 @@ texture = ExtResource("19_c1jjy")
 centered = false
 
 [node name="CardBannerBorderVector" type="Sprite2D" parent="Front/Content" unique_id=414744998]
-modulate = Color(0.42745098, 0.42745098, 0.42745098, 1)
+modulate = Color(0.31764707, 0.31764707, 0.31764707, 1)
 position = Vector2(-106.99997, -143)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("20_hyqbq")

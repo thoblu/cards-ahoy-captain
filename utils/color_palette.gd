@@ -8,7 +8,7 @@ const COLOR: Dictionary = {
     "ORANGE":   Color("e6cca1"),
     "BLACK":    Color("464a73"),
     "RED":      Color("d99f82"),
-    "DARK_GREY":Color("6d6d6d"),
+    "DARK_GREY":Color("515151"),
 }
 
 const SHADOW_COLOR: Dictionary = {

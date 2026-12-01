@@ -62,7 +62,7 @@ func _ready() -> void:
     EventBus.subscribe("replay", self)
     EventBus.subscribe("player_ship/*", self)
     EventBus.subscribe("stat/*", self)
-    RenderingServer.set_default_clear_color(Palette.COLOR.GREY)
+    RenderingServer.set_default_clear_color(Palette.COLOR.BLUE)
     create_river_placeholders()
     GameState.init_game()
     #fill_draw_pile()

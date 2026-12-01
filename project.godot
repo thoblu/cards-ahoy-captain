@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="GameOff2026Protos"
+config/name="CardsAhoyCaptain"
+config/description="A deck building game about piracy, made for Game Off 2026"
 run/main_scene="uid://cja4xh15ty74t"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://cu3xs53y7vq1q"
 
 [autoload]
 

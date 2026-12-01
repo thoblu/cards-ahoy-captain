@@ -34,7 +34,6 @@ offset_right = 32.0
 offset_bottom = 42.0
 pivot_offset = Vector2(16, 28)
 script = ExtResource("1_tetax")
-alert_ceil = null
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1616951579]
 position = Vector2(16, 28)

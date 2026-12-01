@@ -121,7 +121,6 @@ alert_ceil = 2
 layout_mode = 2
 icon = ExtResource("5_hve3p")
 stat = 2
-alert_ceil = 1
 
 [node name="PlayerShipPlaceholder" parent="Events/HBoxContainer/PlayerSlot/VBoxContainer" unique_id=100344505 instance=ExtResource("5_7jktm")]
 unique_name_in_owner = true
